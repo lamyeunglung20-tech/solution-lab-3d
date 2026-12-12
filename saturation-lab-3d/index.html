@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="zh-Hant-HK">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#fff1d9">
+  <meta name="description" content="逐次加糖，看看冷水和熱水哪杯先達到飽和。">
+  <title>飽和溶液實驗室</title>
+  <link rel="preload" href="./fusion-pixel-12px-proportional-zh_hk.otf.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <main class="lab">
+    <header class="heading">
+      <h1>飽和溶液<span>實驗室</span></h1>
+      <div class="ingredients" aria-label="實驗材料">
+        <span>水 <strong>溶劑</strong></span>
+        <span>糖 <strong>溶質</strong></span>
+      </div>
+    </header>
+
+    <div class="workspace">
+      <section class="experiment" aria-labelledby="stage-title">
+        <div class="experiment-head">
+          <div class="stage-title"><h2 id="stage-title">3D 實驗台</h2><span>每杯 100 g 水</span></div>
+          <div class="stage-actions">
+            <select id="sample-view" aria-label="選擇觀看的燒杯">
+              <option value="both">冷水＋熱水</option>
+              <option value="cold">只看冷水</option>
+              <option value="warm">只看熱水</option>
+            </select>
+            <div id="view-controls" class="view-controls" hidden>
+              <span>拖曳旋轉</span>
+              <button id="reset-view" type="button" aria-label="重設 3D 視角" title="重設視角">↺</button>
+            </div>
+          </div>
+        </div>
+        <div class="stage" id="stage">
+          <div class="restaurant-light" aria-hidden="true"></div>
+          <div id="view" aria-label="冷水與熱水的 3D 燒杯"></div>
+          <div id="fallback" class="fallback" hidden aria-hidden="true">
+            <div class="fallback-glass cold-fallback" data-sample="cold"><i></i></div>
+            <div class="fallback-glass warm-fallback" data-sample="warm"><i></i></div>
+            <span class="fallback-packet">砂糖</span>
+          </div>
+          <div class="temperature-labels">
+            <span class="temperature cold" data-sample="cold">冷水 <b>20 °C</b></span>
+            <span class="temperature warm" data-sample="warm">熱水 <b>70 °C</b></span>
+          </div>
+        </div>
+        <div class="readings">
+          <article id="cold-card" class="reading cold" data-sample="cold" aria-label="冷水 20 °C 的觀察數據">
+            <p id="cold-state" class="sample-state">未加糖</p>
+            <dl>
+              <div><dt>已溶解的糖</dt><dd><span id="cold-dissolved">0</span> <small>g</small></dd></div>
+              <div><dt>杯底的糖</dt><dd><span id="cold-solid">0</span> <small>g</small></dd></div>
+            </dl>
+          </article>
+          <article id="warm-card" class="reading warm" data-sample="warm" aria-label="熱水 70 °C 的觀察數據">
+            <p id="warm-state" class="sample-state">未加糖</p>
+            <dl>
+              <div><dt>已溶解的糖</dt><dd><span id="warm-dissolved">0</span> <small>g</small></dd></div>
+              <div><dt>杯底的糖</dt><dd><span id="warm-solid">0</span> <small>g</small></dd></div>
+            </dl>
+          </article>
+        </div>
+      </section>
+
+      <aside class="sidebar" aria-label="加糖挑戰">
+        <div class="ticket">
+          <fieldset id="prediction" class="prediction">
+            <legend>猜猜哪杯先飽和？</legend>
+            <div class="choices">
+              <button class="cold" type="button" data-choice="cold" aria-pressed="false">冷水</button>
+              <button class="warm" type="button" data-choice="warm" aria-pressed="false">熱水</button>
+            </div>
+          </fieldset>
+          <div class="mass"><span>每杯累計加糖</span><strong><span id="total">0</span> <small>g</small></strong></div>
+          <div class="actions">
+            <button id="add" class="primary" type="button"><span aria-hidden="true">+</span><span id="add-label">每杯加 50 g 糖</span></button>
+            <button id="reset" class="reset" type="button" disabled>重玩</button>
+          </div>
+        </div>
+        <div class="game-result" id="game-result" hidden>
+          <p id="milestone" class="milestone"></p>
+          <p id="definition" class="definition">在特定溫度下，溶劑已溶解最大份量的溶質，所形成的溶液稱為<strong>飽和溶液</strong>。</p>
+        </div>
+        <span class="sr-only" id="announcement" role="status"></span>
+      </aside>
+    </div>
+    <p class="model-note">糖量為模擬數據。</p>
+  </main>
+  <script type="module" src="./lab.js"></script>
+</body>
+</html>
